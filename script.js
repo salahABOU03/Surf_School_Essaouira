@@ -322,7 +322,8 @@
     // === SERVICE WORKER REGISTRATION ===
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-            navigator.serviceWorker.register('sw.js').catch(err => {
+            const swPath = /\/(en|es|de)\//.test(window.location.pathname) ? '../sw.js' : 'sw.js';
+            navigator.serviceWorker.register(swPath).catch(err => {
                 console.log('SW registration skipped:', err.message);
             });
         });

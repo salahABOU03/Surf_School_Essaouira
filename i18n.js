@@ -201,29 +201,22 @@ const translations = {
 
 let currentLang = 'fr';
 
+function getPageLanguage() {
+    if (window.location.pathname.includes('/es/')) return 'es';
+    if (window.location.pathname.includes('/en/')) return 'en';
+    if (window.location.pathname.includes('/de/')) return 'de';
+    return 'fr';
+}
+
 function detectLanguage() {
-    // 1. Check URL param (?lang=es / ?lang=en / ?lang=fr / ?lang=de)
+    // 1. Check explicit URL param (?lang=es / ?lang=en / ?lang=fr / ?lang=de)
     const urlParams = new URLSearchParams(window.location.search);
     const urlLang = urlParams.get('lang');
     if (['en', 'fr', 'es', 'de'].includes(urlLang)) return urlLang;
 
-    // 2. Check path (/es/ -> es, /en/ -> en, /de/ -> de)
-    if (window.location.pathname.includes('/es/')) return 'es';
-    if (window.location.pathname.includes('/en/')) return 'en';
-    if (window.location.pathname.includes('/de/')) return 'de';
-
-    // 3. Check localStorage
-    const saved = localStorage.getItem('Kaouki-lang');
-    if (['en', 'fr', 'es', 'de'].includes(saved)) return saved;
-
-    // 4. Auto-detect from browser
-    const browserLang = (navigator.language || navigator.userLanguage || 'fr').toLowerCase();
-    if (browserLang.startsWith('es')) return 'es';
-    if (browserLang.startsWith('en')) return 'en';
-    if (browserLang.startsWith('de')) return 'de';
-
-    // 5. Default: French
-    return 'fr';
+    // 2. Otherwise strictly follow the static page path (prevents Googlebot en-US from
+    //    auto-translating '/' into English and duplicating '/en/').
+    return getPageLanguage();
 }
 
 function setLanguage(lang) {
@@ -269,12 +262,18 @@ function applyTranslations(lang) {
     document.documentElement.lang = lang;
 
     // Translate all elements with data-i18n
+    const inSubdir = /\/(en|es|de)\//.test(window.location.pathname);
+    const linkPrefix = inSubdir ? '../' : '';
+
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         const t = translations[key];
         if (t && t[lang]) {
             if (t[lang].includes('<')) {
-                el.innerHTML = t[lang];
+                const localizedHtml = linkPrefix
+                    ? t[lang].replace(/href="(?!https?:|mailto:|tel:|#|\/|\.\.\/)([^"]+\.html)"/g, `href="${linkPrefix}$1"`)
+                    : t[lang];
+                el.innerHTML = localizedHtml;
             } else {
                 el.textContent = t[lang];
             }
@@ -319,6 +318,17 @@ function applyTranslations(lang) {
 
 // Initialize on DOM ready
 document.addEventListener('DOMContentLoaded', () => {
-    const lang = detectLanguage();
-    applyTranslations(lang);
+    const urlLang = new URLSearchParams(window.location.search).get('lang');
+    const pageLang = getPageLanguage();
+
+    if (['en', 'fr', 'es', 'de'].includes(urlLang) && urlLang !== pageLang) {
+        applyTranslations(urlLang);
+        return;
+    }
+
+    currentLang = pageLang;
+    document.documentElement.lang = pageLang;
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === pageLang);
+    });
 });
