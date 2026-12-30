@@ -1,50 +1,41 @@
 # Kaouki Kite — École de Sports Nautiques Essaouira
 # https://kitesurfwingessaouira.com
 
+# General Search Engines & Crawlers
 User-agent: *
 Allow: /
-
-Sitemap: https://kitesurfwingessaouira.com/sitemap.xml
-
-# Block non-essential files
-Disallow: /browserconfig.xml
-Disallow: /security.txt
-Disallow: /humans.txt
-Disallow: /generator.html
-Disallow: /create_docx.py
-Disallow: /contrats_export.csv
 Disallow: /offline.html
 Disallow: /sw.js
 
-# Block personal/parasitic files
-Disallow: /procuration.pdf
-Disallow: /procuration.docx
-Disallow: /procuration.html
-Disallow: /procuration.tex
-Disallow: /procuration(1).pdf
-Disallow: /Docker User service.pdf
-Disallow: /Rapport_Frontend_Flutter_PFA (1).pdf
-Disallow: /Travaux pratique 2  sara malih.pdf
-
-# Block non-pertinent images and screenshots
-Disallow: /image.png
-Disallow: /image copy.png
-Disallow: /image copy 2.png
-Disallow: /image copy 3.png
-Disallow: /Capture d'écran 2026-06-11 212743.png
-Disallow: /Capture d'écran 2026-06-11 213304.png
-Disallow: /procuration_preview.png
-Disallow: /procuration_preview_p2.png
-Disallow: /procuration_preview_v2.png
-Disallow: /procuration_preview_v3.png
-Disallow: /procuration_final_preview.png
-
-# Block Arabic document
-Disallow: /طلب الاعفاء.pdf
-
-# Allow all search engines
-User-agent: Googlebot
+# AI Search & Generative Engine Optimization (GEO) Crawlers
+User-agent: OAI-SearchBot
 Allow: /
+Disallow: /offline.html
+Disallow: /sw.js
 
-User-agent: Bingbot
+User-agent: GPTBot
 Allow: /
+Disallow: /offline.html
+Disallow: /sw.js
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /offline.html
+Disallow: /sw.js
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /offline.html
+Disallow: /sw.js
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /offline.html
+Disallow: /sw.js
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /offline.html
+Disallow: /sw.js
+
+Sitemap: https://kitesurfwingessaouira.com/sitemap.xml
